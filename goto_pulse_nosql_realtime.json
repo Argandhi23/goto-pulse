@@ -1,99 +1,100 @@
 {
   "database_metadata": {
-    "db_type": "NoSQL Document & Realtime Database (JSON Tree / Firebase RTDB Structure)",
+    "db_type": "NoSQL Document & Realtime Database (Cloud Firebase RTDB + Local JSON Mirror)",
     "project_id": "goto-pulse-unesa-2026",
-    "schema_version": "2.0.0",
-    "last_synced_at": "2026-11-17 17:45:21",
+    "schema_version": "3.0.0",
+    "last_synced_at": "2026-12-09 10:08:24",
     "source_csv": "goto_pulse_processed.csv",
-    "total_records_synced": 42197
+    "total_records_synced": 54782,
+    "raw_corpus_audited_rows": 1755874
   },
   "figma_navigation_menus": {
     "M01": {
-      "enabled": true,
-      "figma_frame_id": "Frame-101:MultiAspectClassifier",
-      "icon": "🛠️",
       "menu_id": "M01",
       "menu_key": "1. Multi-Aspect Issue Classifier",
+      "short_title": "Auto-Bug Triage",
+      "icon": "🛠️",
+      "figma_frame_id": "Frame-101:MultiAspectClassifier",
+      "subtitle": "Pemisahan otomatis keluhan Operasional Lapangan vs Bug Teknis IT & Pembayaran",
       "nosql_source_nodes": [
         "/figma_navigation_menus/M01",
         "/realtime_dashboard_summary/issue_triage_summary"
       ],
-      "order": 1,
-      "short_title": "Auto-Bug Triage",
       "sql_source_tables": [
         "reviews_processed",
         "model_benchmarks",
         "platforms"
       ],
-      "subtitle": "Pemisahan otomatis keluhan Operasional Lapangan vs Bug Teknis IT & Pembayaran"
+      "order": 1,
+      "enabled": true
     },
     "M02": {
-      "enabled": true,
-      "figma_frame_id": "Frame-102:VersionBugRadar",
-      "icon": "📡",
       "menu_id": "M02",
       "menu_key": "2. App Version Bug Radar (BERTopic)",
+      "short_title": "Version Bug Radar",
+      "icon": "📡",
+      "figma_frame_id": "Frame-102:VersionBugRadar",
+      "subtitle": "Deteksi regresi versi rilis asli Gojek (appVersion) & klaster topik bug IndoBERT + c-TF-IDF",
       "nosql_source_nodes": [
         "/figma_navigation_menus/M02",
         "/realtime_dashboard_summary/version_regression_summary"
       ],
-      "order": 2,
-      "short_title": "Version Bug Radar",
       "sql_source_tables": [
         "app_versions",
         "bertopic_clusters",
         "reviews_processed"
       ],
-      "subtitle": "Deteksi regresi versi rilis (appVersion) & klaster topik bug dinamis BERTopic"
+      "order": 2,
+      "enabled": true
     },
     "M03": {
-      "enabled": true,
-      "figma_frame_id": "Frame-103:ChurnRiskRadar",
-      "icon": "⚠️",
       "menu_id": "M03",
       "menu_key": "3. Customer Churn Risk Radar (0-100%)",
+      "short_title": "Churn Risk Radar",
+      "icon": "⚠️",
+      "figma_frame_id": "Frame-103:ChurnRiskRadar",
+      "subtitle": "Kuantifikasi probabilitas risiko churn pelanggan (0-100%) & sinyal kompetitor",
       "nosql_source_nodes": [
         "/figma_navigation_menus/M03",
         "/realtime_dashboard_summary/churn_risk_summary",
         "/realtime_critical_alerts"
       ],
-      "order": 3,
-      "short_title": "Churn Risk Radar",
       "sql_source_tables": [
         "reviews_processed"
       ],
-      "subtitle": "Kuantifikasi probabilitas risiko churn pelanggan (0-100%) & sinyal kompetitor"
+      "order": 3,
+      "enabled": true
     },
     "M04": {
-      "enabled": true,
-      "figma_frame_id": "Frame-104:LiveDemoPredictor",
-      "icon": "⚡",
       "menu_id": "M04",
       "menu_key": "4. Live Demo Predictor (Real-Time)",
+      "short_title": "Live Demo Predictor",
+      "icon": "⚡",
+      "figma_frame_id": "Frame-104:LiveDemoPredictor",
+      "subtitle": "Simulasi uji kalimat komplain real-time berbasis model terlatih + dual-write SQL & Realtime DB",
       "nosql_source_nodes": [
         "/figma_navigation_menus/M04",
         "/live_prediction_stream"
       ],
-      "order": 4,
-      "short_title": "Live Demo Predictor",
       "sql_source_tables": [
         "live_predictions_log"
       ],
-      "subtitle": "Simulasi uji kalimat komplain real-time dengan penyimpanan instan ke Realtime DB & SQL"
+      "order": 4,
+      "enabled": true
     },
     "M05": {
-      "enabled": true,
-      "figma_frame_id": "Frame-105:DualDatabaseInspector",
-      "icon": "🗄️",
       "menu_id": "M05",
       "menu_key": "5. Arsitektur Dual Database (SQL & NoSQL) + Figma",
+      "short_title": "Inspeksi SQL, NoSQL & Figma",
+      "icon": "🗄️",
+      "figma_frame_id": "Frame-105:DualDatabaseInspector",
+      "subtitle": "Panel pembuktian implementasi SQL SQLite3, NoSQL Cloud Firebase RTDB, & Desain UI Figma",
       "nosql_source_nodes": [
         "/figma_navigation_menus",
         "/realtime_dashboard_summary",
+        "/realtime_critical_alerts",
         "/live_prediction_stream"
       ],
-      "order": 5,
-      "short_title": "Inspeksi SQL, NoSQL & Figma",
       "sql_source_tables": [
         "platforms",
         "app_versions",
@@ -102,110 +103,146 @@
         "bertopic_clusters",
         "live_predictions_log"
       ],
-      "subtitle": "Panel pembuktian implementasi Database SQL, NoSQL Realtime Database, & Desain Figma"
+      "order": 5,
+      "enabled": true
     }
   },
   "realtime_dashboard_summary": {
-    "churn_risk_summary": {
-      "avg_churn_score_pct": 10.8,
-      "competitor_mentions": {
-        "Ancaman Uninstall Eksplisit": 321,
-        "Keluhan Frustrasi Berulang (Implisit)": 2795,
-        "Pindah ke Grab": 179,
-        "Pindah ke Maxim": 35,
-        "Pindah ke Shopee": 48,
-        "Pindah ke TikTok Shop": 16
-      },
-      "explicit_uninstall_threat_count": 748,
-      "high_risk_count": 969,
-      "low_risk_count": 38803,
-      "moderate_risk_count": 2425,
-      "top_churn_triggers": {
-        "Insiden Saldo GoPay Terpotong  -  Gagal Bayar": 254,
-        "Intensitas Iklan & Notifikasi Spam Mengganggu": 32,
-        "Kegagalan Login OTP & Akses Akun": 122,
-        "Kenaikan Biaya Layanan  -  Ongkir & Ketiadaan Promo": 120,
-        "Keterlambatan Ekspedisi Kurir & Paket Nyangkut": 803,
-        "Ketidakpuasan Layanan Umum": 794,
-        "Ketidaksesuaian Kualitas Barang  -  Penjual Tokopedia": 275,
-        "Pembatalan Order Mitra Driver & Masalah Titik GPS": 928,
-        "Regresi Bug Force Close  -  Blank Screen Pasca-Update": 66
-      },
-      "zone_distribution": {
-        "High Churn Risk (70-100%)": 969,
-        "Low Risk (0-34%)": 38803,
-        "Moderate At-Risk (35-69%)": 2425
-      }
+    "total_reviews_analyzed": 54782,
+    "platform_breakdown": {
+      "Tokopedia": 30780,
+      "Gojek": 24002
+    },
+    "full_corpus_audit": {
+      "total_raw_rows": 1755874,
+      "gojek_raw_rows": 1685899,
+      "tokopedia_raw_rows": 69975,
+      "gojek_unique_versions": 527,
+      "gojek_null_version_pct": 24.14,
+      "streaming_throughput_rows_per_sec": 1426268,
+      "clean_text_duplicates_removed": 3687,
+      "total_slang_replacements": 42971
     },
     "issue_triage_summary": {
-      "class_0_it_bug_count": 1944,
-      "class_1_field_ops_count": 11786,
-      "class_2_promo_policy_count": 1673,
-      "class_3_positive_count": 26794,
+      "class_0_it_bug_count": 2569,
+      "class_1_field_ops_count": 16049,
+      "class_2_promo_policy_count": 2320,
+      "class_3_positive_count": 33844,
       "distribution_by_name": {
-        "Kelas 0: Bug Teknis IT & Pembayaran (GoPay - Crash - OTP - GPS)": 1944,
-        "Kelas 1: Operasional Lapangan (Mitra Driver - Kurir Logistik - Penjual)": 11786,
-        "Kelas 2: Akun, Promo & Kebijakan Layanan": 1673,
-        "Kelas 3: Apresiasi Positif  -  Normal": 26794
+        "Kelas 3: Apresiasi Positif / Normal": 33844,
+        "Kelas 1: Operasional Lapangan (Mitra Driver/Kurir Logistik/Penjual)": 16049,
+        "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)": 2569,
+        "Kelas 2: Akun, Promo & Kebijakan Layanan": 2320
+      },
+      "churn_classifier_eval": {
+        "test_support": 5479,
+        "positive_test_cases": 403,
+        "accuracy_pct": 96.46,
+        "precision_pct": 86.93,
+        "recall_pct": 61.04,
+        "f1_pct": 71.72,
+        "roc_auc_pct": 98.51
       }
     },
-    "platform_breakdown": {
-      "Gojek": 18498,
-      "Tokopedia": 23699
-    },
-    "total_reviews_analyzed": 42197,
     "version_regression_summary": {
-      "bertopic_coherence_cv": 0.714,
-      "lda_baseline_cv": 0.49,
-      "monitored_versions_count": 110,
-      "top_anomaly_version": "4.79.2",
-      "top_anomaly_zscore": 9.36,
-      "total_it_bug_reports": 1944
+      "total_it_bug_reports": 2569,
+      "authentic_gojek_it_bugs": 1849,
+      "monitored_versions_count": 241,
+      "unknown_version_rows_excluded": 5685,
+      "neural_topic_coherence_npmi": 0.1297,
+      "lda_baseline_coherence_npmi": 0.1349,
+      "top_anomaly_version": "5.52.1",
+      "top_anomaly_zscore": 6.66,
+      "top_bug_rate_version_min30": "5.70.1",
+      "top_bug_rate_pct_min30": 19.58
+    },
+    "churn_risk_summary": {
+      "high_risk_count": 1483,
+      "moderate_risk_count": 3300,
+      "low_risk_count": 49999,
+      "avg_churn_score_pct": 11.27,
+      "explicit_uninstall_threat_count": 1076,
+      "zone_distribution": {
+        "Low Risk (0-34%)": 49999,
+        "Moderate At-Risk (35-69%)": 3300,
+        "High Churn Risk (70-100%)": 1483
+      },
+      "top_churn_triggers": {
+        "Pembatalan Order Mitra Driver & Masalah Titik GPS": 1312,
+        "Keterlambatan Ekspedisi Kurir & Paket Nyangkut": 1127,
+        "Ketidakpuasan Layanan Umum": 1121,
+        "Ketidaksesuaian Kualitas Barang / Penjual Tokopedia": 408,
+        "Insiden Saldo GoPay Terpotong / Gagal Bayar": 347,
+        "Kegagalan Login OTP & Akses Akun": 169,
+        "Kenaikan Biaya Layanan / Ongkir & Ketiadaan Promo": 158,
+        "Regresi Bug Force Close / Blank Screen Pasca-Update": 97,
+        "Intensitas Iklan & Notifikasi Spam Mengganggu": 44
+      },
+      "competitor_mentions": {
+        "Keluhan Frustrasi Berulang (Implisit)": 3896,
+        "Ancaman Uninstall Eksplisit": 470,
+        "Pindah ke Grab": 279,
+        "Pindah ke Maxim": 61,
+        "Pindah ke Shopee": 60,
+        "Pindah ke TikTok Shop": 17
+      }
     }
   },
   "realtime_critical_alerts": [
     {
-      "alert_id": "ALT-12989",
+      "alert_id": "ALT-19060",
       "platform": "Gojek",
-      "appVersion": "5.52.1",
+      "appVersion": "Unknown / Tidak Tercatat",
       "rating": 1,
-      "S_churn": 99.64,
+      "S_churn": 99.96,
       "churn_zone": "High Churn Risk (70-100%)",
-      "churn_trigger": "Regresi Bug Force Close / Blank Screen Pasca-Update",
+      "churn_trigger": "Pembatalan Order Mitra Driver & Masalah Titik GPS",
       "competitor_signal": "Ancaman Uninstall Eksplisit",
-      "division": "Divisi Marketing, Promo & Customer Policy",
-      "content_preview": "parah tau2 pesan makanan langsung blank layar apk gojek gak bisa klik batal tau2 dapat driver mana makanan nya mahal harus ganti..nge chat driver malah nyolot bilang alasan klasik "
+      "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
+      "content_preview": "apk jelek, Driver jauh2 vaaak uninstall lah"
     },
     {
-      "alert_id": "ALT-01920",
+      "alert_id": "ALT-22836",
       "platform": "Gojek",
-      "appVersion": "5.41.1",
+      "appVersion": "4.76.2",
       "rating": 1,
-      "S_churn": 99.42,
-      "churn_zone": "High Churn Risk (70-100%)",
-      "churn_trigger": "Ketidakpuasan Layanan Umum",
-      "competitor_signal": "Pindah ke Grab",
-      "division": "Divisi IT Engineering, Payment & QA System",
-      "content_preview": "APP JELEK MENDING GRAB COK.!!!"
-    },
-    {
-      "alert_id": "ALT-04165",
-      "platform": "Gojek",
-      "appVersion": "5.25.1",
-      "rating": 1,
-      "S_churn": 99.34,
+      "S_churn": 99.95,
       "churn_zone": "High Churn Risk (70-100%)",
       "churn_trigger": "Ketidakpuasan Layanan Umum",
       "competitor_signal": "Ancaman Uninstall Eksplisit",
-      "division": "Divisi IT Engineering, Payment & QA System",
-      "content_preview": "udah saya hapus aplikasi. aplikasi tidak berguna sangat kecewa saya"
+      "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
+      "content_preview": "saya uninstall, sangat sangat kecewa dengan Gojek sekarang."
     },
     {
-      "alert_id": "ALT-06077",
+      "alert_id": "ALT-20704",
+      "platform": "Gojek",
+      "appVersion": "5.44.1",
+      "rating": 1,
+      "S_churn": 99.94,
+      "churn_zone": "High Churn Risk (70-100%)",
+      "churn_trigger": "Pembatalan Order Mitra Driver & Masalah Titik GPS",
+      "competitor_signal": "Ancaman Uninstall Eksplisit",
+      "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
+      "content_preview": "sangat kecewa dgn aplikasi gojek paylater tudak bs di gunakan,mending hapus aplikasi gunakan aplikasi ojol lain buruk gojek!!"
+    },
+    {
+      "alert_id": "ALT-22456",
+      "platform": "Gojek",
+      "appVersion": "Unknown / Tidak Tercatat",
+      "rating": 1,
+      "S_churn": 99.92,
+      "churn_zone": "High Churn Risk (70-100%)",
+      "churn_trigger": "Pembatalan Order Mitra Driver & Masalah Titik GPS",
+      "competitor_signal": "Ancaman Uninstall Eksplisit",
+      "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
+      "content_preview": "pesab gofood untuk makan anak saya 1 jam lebih tidak dapat driver dan tidak bisa di batalin kecewa banget ... gojek parah langsung uninstal"
+    },
+    {
+      "alert_id": "ALT-05794",
       "platform": "Gojek",
       "appVersion": "5.65.1",
       "rating": 1,
-      "S_churn": 99.33,
+      "S_churn": 99.89,
       "churn_zone": "High Churn Risk (70-100%)",
       "churn_trigger": "Kegagalan Login OTP & Akses Akun",
       "competitor_signal": "Pindah ke Grab",
@@ -213,35 +250,83 @@
       "content_preview": "Jelek bgt. Mo login buat pesen gofud pakai verif wajah gagal terus. Parahnding pake grab"
     },
     {
-      "alert_id": "ALT-01961",
+      "alert_id": "ALT-22908",
       "platform": "Gojek",
-      "appVersion": "5.73.2",
+      "appVersion": "4.75.1",
       "rating": 1,
-      "S_churn": 98.64,
+      "S_churn": 99.89,
       "churn_zone": "High Churn Risk (70-100%)",
-      "churn_trigger": "Insiden Saldo GoPay Terpotong / Gagal Bayar",
+      "churn_trigger": "Pembatalan Order Mitra Driver & Masalah Titik GPS",
       "competitor_signal": "Ancaman Uninstall Eksplisit",
-      "division": "Divisi IT Engineering, Payment & QA System",
-      "content_preview": "ada fasilitas gopay later.parah,telat 1 hari aja,,kena denda 50rb.dibanding paylater lain,,ini terbilang tidak worthed dan jelek banget ya.ud gitu,gak ada pengingat.kayak sengaja b"
+      "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
+      "content_preview": "sekarang males pake gocar, kemarin di jogja di cancel terus sama drivernya, 6x di batalin terus, yg bikin males malah suruh naik becak kata divernya kan anjiiing. padahal kalo naai"
     },
     {
-      "alert_id": "ALT-16533",
+      "alert_id": "ALT-12197",
       "platform": "Gojek",
       "appVersion": "5.52.1",
       "rating": 1,
-      "S_churn": 98.55,
+      "S_churn": 99.85,
+      "churn_zone": "High Churn Risk (70-100%)",
+      "churn_trigger": "Regresi Bug Force Close / Blank Screen Pasca-Update",
+      "competitor_signal": "Ancaman Uninstall Eksplisit",
+      "division": "Divisi Marketing, Promo & Customer Policy",
+      "content_preview": "parah tau2 pesan makanan langsung blank layar apk gojek gak bisa klik batal tau2 dapat driver mana makanan nya mahal harus ganti..nge chat driver malah nyolot bilang alasan klasik "
+    },
+    {
+      "alert_id": "ALT-03994",
+      "platform": "Gojek",
+      "appVersion": "5.25.1",
+      "rating": 1,
+      "S_churn": 99.85,
+      "churn_zone": "High Churn Risk (70-100%)",
+      "churn_trigger": "Ketidakpuasan Layanan Umum",
+      "competitor_signal": "Ancaman Uninstall Eksplisit",
+      "division": "Divisi IT Engineering, Payment & QA System",
+      "content_preview": "udah saya hapus aplikasi. aplikasi tidak berguna sangat kecewa saya"
+    },
+    {
+      "alert_id": "ALT-01867",
+      "platform": "Gojek",
+      "appVersion": "5.41.1",
+      "rating": 1,
+      "S_churn": 99.82,
+      "churn_zone": "High Churn Risk (70-100%)",
+      "churn_trigger": "Ketidakpuasan Layanan Umum",
+      "competitor_signal": "Pindah ke Grab",
+      "division": "Divisi IT Engineering, Payment & QA System",
+      "content_preview": "APP JELEK MENDING GRAB COK.!!!"
+    },
+    {
+      "alert_id": "ALT-21750",
+      "platform": "Gojek",
+      "appVersion": "5.44.1",
+      "rating": 1,
+      "S_churn": 99.8,
+      "churn_zone": "High Churn Risk (70-100%)",
+      "churn_trigger": "Keterlambatan Ekspedisi Kurir & Paket Nyangkut",
+      "competitor_signal": "Ancaman Uninstall Eksplisit",
+      "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
+      "content_preview": "parah x sih. segera akan di uninstall 1keluargaku. malas pake gojek lg. g bermutu aplikasinya. kecewa bgt sama gojek ni. uda 2x dpt kejadian begini, tggu lama bgt pesanan gofood ta"
+    },
+    {
+      "alert_id": "ALT-23896",
+      "platform": "Gojek",
+      "appVersion": "5.37.1",
+      "rating": 1,
+      "S_churn": 99.74,
       "churn_zone": "High Churn Risk (70-100%)",
       "churn_trigger": "Ketidakpuasan Layanan Umum",
       "competitor_signal": "Pindah ke Grab",
       "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
-      "content_preview": "jgn pinjam di GO PINJAM (angsuran ke 2), telat 1 hari di teror tlpn terus menerus & di chat wa tdk ada etikanya... sy sdh blng (stlh terima uang setoran dr sopir yg pakai mobilku u"
+      "content_preview": "banyak hecker retas koin gogle play sangat buruk duit bisa ilang tolong d perbaiki lagi ,terpaksa saya hapus beralih ke grab"
     },
     {
-      "alert_id": "ALT-13679",
+      "alert_id": "ALT-12843",
       "platform": "Gojek",
       "appVersion": "5.53.2",
       "rating": 1,
-      "S_churn": 98.55,
+      "S_churn": 99.7,
       "churn_zone": "High Churn Risk (70-100%)",
       "churn_trigger": "Keterlambatan Ekspedisi Kurir & Paket Nyangkut",
       "competitor_signal": "Ancaman Uninstall Eksplisit",
@@ -249,95 +334,35 @@
       "content_preview": "ini jelek banget .. dapat drivernya lama .. auto uninstall"
     },
     {
-      "alert_id": "ALT-05087",
-      "platform": "Gojek",
-      "appVersion": "5.68.1",
-      "rating": 1,
-      "S_churn": 98.53,
-      "churn_zone": "High Churn Risk (70-100%)",
-      "churn_trigger": "Intensitas Iklan & Notifikasi Spam Mengganggu",
-      "competitor_signal": "Ancaman Uninstall Eksplisit",
-      "division": "Divisi Marketing, Promo & Customer Policy",
-      "content_preview": "kecewa banget sama GoFood!! saya tidak memesan makanan apapun di jam 1 dini hari, bisa-bisanya tiba-tiba ada notif pesanan sedang diantar, cash 58rb sekian, sumpah ngeselin, kalau "
-    },
-    {
-      "alert_id": "ALT-17628",
+      "alert_id": "ALT-22271",
       "platform": "Gojek",
       "appVersion": "5.44.1",
       "rating": 1,
-      "S_churn": 98.4,
+      "S_churn": 99.68,
       "churn_zone": "High Churn Risk (70-100%)",
       "churn_trigger": "Keterlambatan Ekspedisi Kurir & Paket Nyangkut",
       "competitor_signal": "Ancaman Uninstall Eksplisit",
-      "division": "Divisi Marketing, Promo & Customer Policy",
-      "content_preview": "pengalaman buruk, kalo ada sistem voucher buat potongan harga tapi ujung-ujungnya di cancel terus sama ojolnya mending hapus aja tuh sistem voucher. nyusahin"
-    },
-    {
-      "alert_id": "ALT-10910",
-      "platform": "Gojek",
-      "appVersion": "5.55.2",
-      "rating": 1,
-      "S_churn": 98.3,
-      "churn_zone": "High Churn Risk (70-100%)",
-      "churn_trigger": "Keterlambatan Ekspedisi Kurir & Paket Nyangkut",
-      "competitor_signal": "Pindah ke Grab",
       "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
-      "content_preview": "Se kecewa ini sama gojek.. Susah banget dapat pengemudi hemat.. Ngapain dibikin hemat kalo ujung nya susah dapet pengemudi nya.. Sudah lama saya pake gojek baru sekarang ngalamin b"
+      "content_preview": "sudah coba langganan,makin jelek lagi, kapok ah,kapok selamanya"
     },
     {
-      "alert_id": "ALT-08587",
+      "alert_id": "ALT-19688",
       "platform": "Gojek",
-      "appVersion": "5.55.2",
+      "appVersion": "Unknown / Tidak Tercatat",
       "rating": 1,
-      "S_churn": 98.16,
-      "churn_zone": "High Churn Risk (70-100%)",
-      "churn_trigger": "Insiden Saldo GoPay Terpotong / Gagal Bayar",
-      "competitor_signal": "Ancaman Uninstall Eksplisit",
-      "division": "Divisi IT Engineering, Payment & QA System",
-      "content_preview": "aplikasi buruk. hapus aja ini aplikasi . top up saldo dari tgl 26 mei sampai sekarang belum masuk . dan ya respon pelayanan cs gopay sangat sangat buruk dan tidak ada responn sama "
-    },
-    {
-      "alert_id": "ALT-03188",
-      "platform": "Gojek",
-      "appVersion": "4.79.2",
-      "rating": 1,
-      "S_churn": 98.01,
+      "S_churn": 99.68,
       "churn_zone": "High Churn Risk (70-100%)",
       "churn_trigger": "Ketidakpuasan Layanan Umum",
-      "competitor_signal": "Ancaman Uninstall Eksplisit",
-      "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
-      "content_preview": "pesen gofood disini 2 jam baru nyampe, pindah resto pun sama aja. udah uninstall setahun kirain berubah baik. taunya makin buruk"
+      "competitor_signal": "Pindah ke Grab",
+      "division": "Divisi IT Engineering, Payment & QA System",
+      "content_preview": "apk paling buruk, ayo semua masyarakat indonesia mending ga usah dengan apk ini pelayanan & approval apk SUPER BURUK.... cuma mau untung ini apk semua pangajuan di tolak walau pun "
     },
     {
-      "alert_id": "ALT-04112",
+      "alert_id": "ALT-01074",
       "platform": "Gojek",
-      "appVersion": "4.92.1",
+      "appVersion": "Unknown / Tidak Tercatat",
       "rating": 1,
-      "S_churn": 97.96,
-      "churn_zone": "High Churn Risk (70-100%)",
-      "churn_trigger": "Pembatalan Order Mitra Driver & Masalah Titik GPS",
-      "competitor_signal": "Keluhan Frustrasi Berulang (Implisit)",
-      "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
-      "content_preview": "kecewa banget banget, semakin kesini semakin jelek. pesen pake yng cepat, ditambah pencarian prioritas, tapi dikasih driver yang jauh2, jelas sekali driver ada banyak di depan mata"
-    },
-    {
-      "alert_id": "ALT-00940",
-      "platform": "Gojek",
-      "appVersion": "5.75.2",
-      "rating": 1,
-      "S_churn": 97.94,
-      "churn_zone": "High Churn Risk (70-100%)",
-      "churn_trigger": "Keterlambatan Ekspedisi Kurir & Paket Nyangkut",
-      "competitor_signal": "Ancaman Uninstall Eksplisit",
-      "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
-      "content_preview": "prioritas tp layanan jelek di followup katanya tidak sesuai ketentuan, uninstall setelah selama ini pakai . jelek reall evidence sudah tp masih tidak biza ditindak lanjuti. kasian "
-    },
-    {
-      "alert_id": "ALT-01102",
-      "platform": "Gojek",
-      "appVersion": "4.79.2",
-      "rating": 1,
-      "S_churn": 97.64,
+      "S_churn": 99.67,
       "churn_zone": "High Churn Risk (70-100%)",
       "churn_trigger": "Ketidakpuasan Layanan Umum",
       "competitor_signal": "Ancaman Uninstall Eksplisit",
@@ -346,6 +371,91 @@
     }
   ],
   "live_prediction_stream": [
+    {
+      "stream_id": "RT-PRED-0009",
+      "timestamp": "2026-12-09 10:08:24",
+      "platform": "Gojek",
+      "appVersion": "5.52.1",
+      "rating": 5,
+      "raw_text": "Mantap aplikasi sangat membantu kebutuhan harian, driver ramah dan pengiriman barang cepat sampai dengan selamat.",
+      "clean_text": "mantap aplikasi sangat membantu kebutuhan harian driver ramah pengiriman barang cepat sampai selamat",
+      "label_issue": 3,
+      "issue_name": "Kelas 3: Apresiasi Positif / Normal",
+      "division": "Customer Retention & Appreciation Archive (Tidak Perlu Tiket Bug)",
+      "bug_topic": "Bukan Insiden Bug Teknis IT (Non-Bug)",
+      "S_churn": 0.05,
+      "churn_zone": "Low Risk (0-34%)",
+      "urgency": "RENDAH / LOW RISK (Pemantauan Rutin)",
+      "source_db": "SQLite3 ACID + Cloud Firebase RTDB"
+    },
+    {
+      "stream_id": "RT-PRED-0008",
+      "timestamp": "2026-12-09 10:08:18",
+      "platform": "Tokopedia",
+      "appVersion": "N/A (Ulasan Produk)",
+      "rating": 2,
+      "raw_text": "Biaya admin dan ongkirnya sekarang makin mahal bgt, voucher promo diskon juga jarang bisa dipakai.",
+      "clean_text": "biaya admin ongkir sekarang makin mahal banget voucher promo diskon juga jarang bisa dipakai",
+      "label_issue": 2,
+      "issue_name": "Kelas 2: Akun, Promo & Kebijakan Layanan",
+      "division": "Divisi Marketing, Promo & Customer Policy",
+      "bug_topic": "Bukan Insiden Bug Teknis IT (Non-Bug)",
+      "S_churn": 13.66,
+      "churn_zone": "Low Risk (0-34%)",
+      "urgency": "RENDAH / LOW RISK (Pemantauan Rutin)",
+      "source_db": "SQLite3 ACID + Cloud Firebase RTDB"
+    },
+    {
+      "stream_id": "RT-PRED-0007",
+      "timestamp": "2026-12-09 10:08:13",
+      "platform": "Gojek",
+      "appVersion": "5.61.1",
+      "rating": 2,
+      "raw_text": "Titik gps maps ngaco terus habis updet versi baru, ditambah kode otp sms ga masuk waktu mau login ulang. Tolong tim IT segera perbaiki bug ini.",
+      "clean_text": "titik gps maps ngaco terus habis update versi baru ditambah kode otp sms tidak masuk waktu mau login ulang tolong tim it segera perbaiki bug",
+      "label_issue": 0,
+      "issue_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+      "division": "Divisi IT Engineering, Payment & QA System",
+      "bug_topic": "Topik 4: Crash, Force Close & Kegagalan Pasca-Update",
+      "S_churn": 49.36,
+      "churn_zone": "Moderate At-Risk (35-69%)",
+      "urgency": "SEDANG / MODERATE AT-RISK (Tindak Lanjut < 24 Jam)",
+      "source_db": "SQLite3 ACID + Cloud Firebase RTDB"
+    },
+    {
+      "stream_id": "RT-PRED-0006",
+      "timestamp": "2026-12-09 10:08:07",
+      "platform": "Tokopedia",
+      "appVersion": "N/A (Ulasan Produk)",
+      "rating": 1,
+      "raw_text": "Kurirnya Tokopedia lelet bgt paket udh 5 hari nyangkut di gudang ga diantar, penjual juga slow respon. Kecewa parah kapok mau pindah ke Shopee aja.",
+      "clean_text": "kurir tokopedia lambat banget paket sudah hari gagal gudang tidak diantar penjual juga slow respon kecewa parah kapok mau pindah shopee",
+      "label_issue": 1,
+      "issue_name": "Kelas 1: Operasional Lapangan (Mitra Driver/Kurir Logistik/Penjual)",
+      "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
+      "bug_topic": "Bukan Insiden Bug Teknis IT (Non-Bug)",
+      "S_churn": 99.98,
+      "churn_zone": "High Churn Risk (70-100%)",
+      "urgency": "KRITIS / HIGH CHURN RISK (Prioritas Eskalasi < 1 Jam)",
+      "source_db": "SQLite3 ACID + Cloud Firebase RTDB"
+    },
+    {
+      "stream_id": "RT-PRED-0005",
+      "timestamp": "2026-12-09 10:08:02",
+      "platform": "Gojek",
+      "appVersion": "5.70.1",
+      "rating": 1,
+      "raw_text": "Habis apdet aplikasi Gojek ke versi 5.70.1 malah sering fc sendiri pas mau bayar pake GoPay, saldo udh kepotong tp transaksi gagal! Kalo gk bener juga sy uninstal pindah ke Grab aja.",
+      "clean_text": "habis update aplikasi gojek versi malah sering force close sendiri pas mau bayar pakai gopay saldo sudah terpotong tetapi transaksi gagal kalau tidak bener juga uninstall pindah grab",
+      "label_issue": 0,
+      "issue_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+      "division": "Divisi IT Engineering, Payment & QA System",
+      "bug_topic": "Topik 0: Kegagalan Pembayaran, GoPay & Transaksi",
+      "S_churn": 96.83,
+      "churn_zone": "High Churn Risk (70-100%)",
+      "urgency": "KRITIS / HIGH CHURN RISK (Prioritas Eskalasi < 1 Jam)",
+      "source_db": "SQLite3 ACID + Cloud Firebase RTDB"
+    },
     {
       "stream_id": "RT-PRED-0004",
       "timestamp": "2026-11-17 17:45:21",
@@ -361,7 +471,7 @@
       "S_churn": 94.0,
       "churn_zone": "High Churn Risk (70-100%)",
       "urgency": "🔴 KRITIS / HIGH CHURN RISK (Prioritas Eskalasi < 1 Jam)",
-      "source_db": "NoSQL Realtime Database + SQL Audit Log"
+      "source_db": "SQLite3 ACID + Cloud Firebase RTDB"
     },
     {
       "stream_id": "RT-PRED-0003",
@@ -378,7 +488,7 @@
       "S_churn": 95.0,
       "churn_zone": "High Churn Risk (70-100%)",
       "urgency": "KRITIS",
-      "source_db": "NoSQL Realtime Database + SQL Audit Log"
+      "source_db": "SQLite3 ACID + Cloud Firebase RTDB"
     },
     {
       "stream_id": "RT-PRED-0002",
@@ -395,11 +505,11 @@
       "S_churn": 88.5,
       "churn_zone": "High Churn Risk",
       "urgency": "KRITIS",
-      "source_db": "NoSQL Realtime Database + SQL Audit Log"
+      "source_db": "SQLite3 ACID + Cloud Firebase RTDB"
     },
     {
       "stream_id": "RT-PRED-0001",
-      "timestamp": "2026-11-16 10:07:27",
+      "timestamp": "2026-11-16 10:14:19",
       "platform": "Gojek",
       "appVersion": "4.79.2",
       "rating": 1,
@@ -412,7 +522,7 @@
       "S_churn": 92.0,
       "churn_zone": "High Churn Risk (70-100%)",
       "urgency": "KRITIS / HIGH CHURN RISK (Prioritas Eskalasi < 1 Jam)",
-      "source_db": "NoSQL Realtime Database"
+      "source_db": "SQLite3 ACID + Cloud Firebase RTDB"
     }
   ]
 }

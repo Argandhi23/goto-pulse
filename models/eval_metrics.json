@@ -1,0 +1,1027 @@
+{
+  "generated_at": "2026-12-09 10:04:12",
+  "total_pipeline_seconds": 341.18,
+  "stage1_full_corpus_audit": {
+    "gojek_raw_rows": 1685899,
+    "tokopedia_raw_rows": 69975,
+    "total_raw_rows": 1755874,
+    "gojek_file_size_mb": 469.77,
+    "tokopedia_file_size_mb": 11.04,
+    "gojek_nonnull_appVersion": 1278897,
+    "gojek_null_appVersion": 407002,
+    "gojek_null_appVersion_pct": 24.14,
+    "gojek_unique_versions": 527,
+    "gojek_date_min": "2015-01-07",
+    "gojek_date_max": "2026-09-27",
+    "tokopedia_categories_count": 7,
+    "streaming_ingestion_seconds": 1.23,
+    "streaming_throughput_rows_per_sec": 1426268
+  },
+  "stage2_preprocessing": {
+    "sampled_raw_rows": 70000,
+    "after_raw_dedup": 58806,
+    "clean_text_duplicates_removed": 3687,
+    "final_clean_rows": 54782,
+    "gojek_clean_rows": 24002,
+    "tokopedia_clean_rows": 30780,
+    "gojek_known_version_rows": 18317,
+    "gojek_unknown_version_rows": 5685,
+    "total_slang_replacements": 42971,
+    "preprocessing_seconds": 6.59,
+    "preprocessing_rows_per_sec": 10617
+  },
+  "stage3_supervised_benchmarks": {
+    "full_corpus_split": {
+      "total_unique_clean": 54782,
+      "train_size": 43825,
+      "val_size": 5478,
+      "test_size": 5479,
+      "models": {
+        "TF-IDF (25K, n-gram 1-2) + Calibrated LinearSVC": {
+          "accuracy_pct": 97.19,
+          "macro_precision_pct": 93.24,
+          "macro_recall_pct": 86.6,
+          "macro_f1_pct": 89.52,
+          "weighted_f1_pct": 97.07,
+          "confusion_matrix": [
+            [
+              192,
+              53,
+              11,
+              1
+            ],
+            [
+              17,
+              1581,
+              7,
+              0
+            ],
+            [
+              3,
+              59,
+              170,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              3382
+            ]
+          ],
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+              "precision_pct": 90.14,
+              "recall_pct": 74.71,
+              "f1_pct": 81.7,
+              "support": 257
+            },
+            {
+              "class_id": 1,
+              "class_name": "Kelas 1: Operasional Lapangan (Mitra Driver/Kurir Logistik/Penjual)",
+              "precision_pct": 93.38,
+              "recall_pct": 98.5,
+              "f1_pct": 95.88,
+              "support": 1605
+            },
+            {
+              "class_id": 2,
+              "class_name": "Kelas 2: Akun, Promo & Kebijakan Layanan",
+              "precision_pct": 89.47,
+              "recall_pct": 73.28,
+              "f1_pct": 80.57,
+              "support": 232
+            },
+            {
+              "class_id": 3,
+              "class_name": "Kelas 3: Apresiasi Positif / Normal",
+              "precision_pct": 99.97,
+              "recall_pct": 99.91,
+              "f1_pct": 99.94,
+              "support": 3385
+            }
+          ],
+          "train_seconds": 1.45
+        },
+        "TF-IDF (25K, n-gram 1-2) + Logistic Regression (L2)": {
+          "accuracy_pct": 97.63,
+          "macro_precision_pct": 91.03,
+          "macro_recall_pct": 92.9,
+          "macro_f1_pct": 91.92,
+          "weighted_f1_pct": 97.66,
+          "confusion_matrix": [
+            [
+              227,
+              18,
+              11,
+              1
+            ],
+            [
+              45,
+              1540,
+              20,
+              0
+            ],
+            [
+              5,
+              24,
+              203,
+              0
+            ],
+            [
+              4,
+              0,
+              2,
+              3379
+            ]
+          ],
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+              "precision_pct": 80.78,
+              "recall_pct": 88.33,
+              "f1_pct": 84.39,
+              "support": 257
+            },
+            {
+              "class_id": 1,
+              "class_name": "Kelas 1: Operasional Lapangan (Mitra Driver/Kurir Logistik/Penjual)",
+              "precision_pct": 97.35,
+              "recall_pct": 95.95,
+              "f1_pct": 96.64,
+              "support": 1605
+            },
+            {
+              "class_id": 2,
+              "class_name": "Kelas 2: Akun, Promo & Kebijakan Layanan",
+              "precision_pct": 86.02,
+              "recall_pct": 87.5,
+              "f1_pct": 86.75,
+              "support": 232
+            },
+            {
+              "class_id": 3,
+              "class_name": "Kelas 3: Apresiasi Positif / Normal",
+              "precision_pct": 99.97,
+              "recall_pct": 99.82,
+              "f1_pct": 99.9,
+              "support": 3385
+            }
+          ],
+          "train_seconds": 1.83
+        },
+        "TF-IDF (25K, n-gram 1-2) + Complement Naive Bayes": {
+          "accuracy_pct": 83.26,
+          "macro_precision_pct": 69.03,
+          "macro_recall_pct": 64.2,
+          "macro_f1_pct": 65.31,
+          "weighted_f1_pct": 83.2,
+          "confusion_matrix": [
+            [
+              129,
+              115,
+              7,
+              6
+            ],
+            [
+              41,
+              1377,
+              14,
+              173
+            ],
+            [
+              5,
+              145,
+              76,
+              6
+            ],
+            [
+              90,
+              289,
+              26,
+              2980
+            ]
+          ],
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+              "precision_pct": 48.68,
+              "recall_pct": 50.19,
+              "f1_pct": 49.43,
+              "support": 257
+            },
+            {
+              "class_id": 1,
+              "class_name": "Kelas 1: Operasional Lapangan (Mitra Driver/Kurir Logistik/Penjual)",
+              "precision_pct": 71.5,
+              "recall_pct": 85.79,
+              "f1_pct": 77.99,
+              "support": 1605
+            },
+            {
+              "class_id": 2,
+              "class_name": "Kelas 2: Akun, Promo & Kebijakan Layanan",
+              "precision_pct": 61.79,
+              "recall_pct": 32.76,
+              "f1_pct": 42.82,
+              "support": 232
+            },
+            {
+              "class_id": 3,
+              "class_name": "Kelas 3: Apresiasi Positif / Normal",
+              "precision_pct": 94.15,
+              "recall_pct": 88.04,
+              "f1_pct": 90.99,
+              "support": 3385
+            }
+          ],
+          "train_seconds": 0.01
+        }
+      },
+      "mcnemar_svm_vs_lr": {
+        "a_only_correct": 46,
+        "b_only_correct": 70,
+        "chi2": 4.5603,
+        "p_value": 0.032272,
+        "significant_005": true
+      }
+    },
+    "indobert_benchmark_split": {
+      "total_samples": 6000,
+      "train_size": 4800,
+      "val_size": 600,
+      "test_size": 600,
+      "models": {
+        "Hybrid IndoBERT (768-D) + TF-IDF + Calibrated LinearSVC": {
+          "accuracy_pct": 88.5,
+          "macro_precision_pct": 88.53,
+          "macro_recall_pct": 88.5,
+          "macro_f1_pct": 88.5,
+          "weighted_f1_pct": 88.5,
+          "confusion_matrix": [
+            [
+              133,
+              8,
+              8,
+              1
+            ],
+            [
+              14,
+              121,
+              15,
+              0
+            ],
+            [
+              6,
+              14,
+              130,
+              0
+            ],
+            [
+              1,
+              2,
+              0,
+              147
+            ]
+          ],
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+              "precision_pct": 86.36,
+              "recall_pct": 88.67,
+              "f1_pct": 87.5,
+              "support": 150
+            },
+            {
+              "class_id": 1,
+              "class_name": "Kelas 1: Operasional Lapangan (Mitra Driver/Kurir Logistik/Penjual)",
+              "precision_pct": 83.45,
+              "recall_pct": 80.67,
+              "f1_pct": 82.03,
+              "support": 150
+            },
+            {
+              "class_id": 2,
+              "class_name": "Kelas 2: Akun, Promo & Kebijakan Layanan",
+              "precision_pct": 84.97,
+              "recall_pct": 86.67,
+              "f1_pct": 85.81,
+              "support": 150
+            },
+            {
+              "class_id": 3,
+              "class_name": "Kelas 3: Apresiasi Positif / Normal",
+              "precision_pct": 99.32,
+              "recall_pct": 98.0,
+              "f1_pct": 98.66,
+              "support": 150
+            }
+          ],
+          "train_seconds": 2.38
+        },
+        "IndoBERT (indobenchmark/indobert-base-p1, 768-D) + Neural MLP": {
+          "accuracy_pct": 73.0,
+          "macro_precision_pct": 73.08,
+          "macro_recall_pct": 73.0,
+          "macro_f1_pct": 72.98,
+          "weighted_f1_pct": 72.98,
+          "confusion_matrix": [
+            [
+              107,
+              18,
+              22,
+              3
+            ],
+            [
+              14,
+              92,
+              27,
+              17
+            ],
+            [
+              14,
+              26,
+              107,
+              3
+            ],
+            [
+              2,
+              14,
+              2,
+              132
+            ]
+          ],
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+              "precision_pct": 78.1,
+              "recall_pct": 71.33,
+              "f1_pct": 74.56,
+              "support": 150
+            },
+            {
+              "class_id": 1,
+              "class_name": "Kelas 1: Operasional Lapangan (Mitra Driver/Kurir Logistik/Penjual)",
+              "precision_pct": 61.33,
+              "recall_pct": 61.33,
+              "f1_pct": 61.33,
+              "support": 150
+            },
+            {
+              "class_id": 2,
+              "class_name": "Kelas 2: Akun, Promo & Kebijakan Layanan",
+              "precision_pct": 67.72,
+              "recall_pct": 71.33,
+              "f1_pct": 69.48,
+              "support": 150
+            },
+            {
+              "class_id": 3,
+              "class_name": "Kelas 3: Apresiasi Positif / Normal",
+              "precision_pct": 85.16,
+              "recall_pct": 88.0,
+              "f1_pct": 86.56,
+              "support": 150
+            }
+          ],
+          "train_seconds": 2.1
+        },
+        "TF-IDF (25K, n-gram 1-2) + Calibrated LinearSVC": {
+          "accuracy_pct": 88.83,
+          "macro_precision_pct": 88.91,
+          "macro_recall_pct": 88.83,
+          "macro_f1_pct": 88.8,
+          "weighted_f1_pct": 88.8,
+          "confusion_matrix": [
+            [
+              135,
+              5,
+              9,
+              1
+            ],
+            [
+              19,
+              118,
+              13,
+              0
+            ],
+            [
+              5,
+              12,
+              133,
+              0
+            ],
+            [
+              1,
+              2,
+              0,
+              147
+            ]
+          ],
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+              "precision_pct": 84.38,
+              "recall_pct": 90.0,
+              "f1_pct": 87.1,
+              "support": 150
+            },
+            {
+              "class_id": 1,
+              "class_name": "Kelas 1: Operasional Lapangan (Mitra Driver/Kurir Logistik/Penjual)",
+              "precision_pct": 86.13,
+              "recall_pct": 78.67,
+              "f1_pct": 82.23,
+              "support": 150
+            },
+            {
+              "class_id": 2,
+              "class_name": "Kelas 2: Akun, Promo & Kebijakan Layanan",
+              "precision_pct": 85.81,
+              "recall_pct": 88.67,
+              "f1_pct": 87.21,
+              "support": 150
+            },
+            {
+              "class_id": 3,
+              "class_name": "Kelas 3: Apresiasi Positif / Normal",
+              "precision_pct": 99.32,
+              "recall_pct": 98.0,
+              "f1_pct": 98.66,
+              "support": 150
+            }
+          ],
+          "train_seconds": 0.18
+        },
+        "TF-IDF (25K, n-gram 1-2) + Logistic Regression (L2)": {
+          "accuracy_pct": 86.83,
+          "macro_precision_pct": 87.08,
+          "macro_recall_pct": 86.83,
+          "macro_f1_pct": 86.78,
+          "weighted_f1_pct": 86.78,
+          "confusion_matrix": [
+            [
+              135,
+              8,
+              6,
+              1
+            ],
+            [
+              29,
+              111,
+              10,
+              0
+            ],
+            [
+              8,
+              16,
+              126,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              149
+            ]
+          ],
+          "per_class": [
+            {
+              "class_id": 0,
+              "class_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+              "precision_pct": 78.03,
+              "recall_pct": 90.0,
+              "f1_pct": 83.59,
+              "support": 150
+            },
+            {
+              "class_id": 1,
+              "class_name": "Kelas 1: Operasional Lapangan (Mitra Driver/Kurir Logistik/Penjual)",
+              "precision_pct": 82.22,
+              "recall_pct": 74.0,
+              "f1_pct": 77.89,
+              "support": 150
+            },
+            {
+              "class_id": 2,
+              "class_name": "Kelas 2: Akun, Promo & Kebijakan Layanan",
+              "precision_pct": 88.73,
+              "recall_pct": 84.0,
+              "f1_pct": 86.3,
+              "support": 150
+            },
+            {
+              "class_id": 3,
+              "class_name": "Kelas 3: Apresiasi Positif / Normal",
+              "precision_pct": 99.33,
+              "recall_pct": 99.33,
+              "f1_pct": 99.33,
+              "support": 150
+            }
+          ],
+          "train_seconds": 1.02
+        }
+      },
+      "mcnemar_hybrid_vs_lr": {
+        "a_only_correct": 25,
+        "b_only_correct": 15,
+        "chi2": 2.025,
+        "p_value": 0.15386,
+        "significant_005": false
+      },
+      "mcnemar_hybrid_vs_svm": {
+        "a_only_correct": 16,
+        "b_only_correct": 18,
+        "chi2": 0.0294,
+        "p_value": 0.864166,
+        "significant_005": false
+      },
+      "mcnemar_hybrid_vs_mlp": {
+        "a_only_correct": 104,
+        "b_only_correct": 11,
+        "chi2": 73.6,
+        "p_value": 0.0,
+        "significant_005": true
+      }
+    },
+    "churn_classifier_eval": {
+      "test_support": 5479,
+      "positive_test_cases": 403,
+      "accuracy_pct": 96.46,
+      "precision_pct": 86.93,
+      "recall_pct": 61.04,
+      "f1_pct": 71.72,
+      "roc_auc_pct": 98.51
+    }
+  },
+  "stage4_topic_and_version_radar": {
+    "total_it_bugs_clustered": 2569,
+    "neural_topic_model": "Hybrid IndoBERT (768-D) + Technical TF-IDF + SVD + K-Means (K=5) + c-TF-IDF",
+    "neural_coherence_npmi": 0.1297,
+    "lda_baseline_coherence_npmi": 0.1349,
+    "coherence_gain_npmi": -0.0052,
+    "clusters": [
+      {
+        "cluster_id": 0,
+        "cluster_code": "Topik 0",
+        "doc_count": 509,
+        "top_keywords_ctfidf": "gopay (0.1775), pinjam (0.0660), saldo (0.0579), bayar (0.0558), gopay pinjam (0.0554), telat (0.0384)",
+        "top_words": [
+          "gopay",
+          "pinjam",
+          "saldo",
+          "bayar",
+          "telat",
+          "akun"
+        ],
+        "topic_name": "Topik 0: Kegagalan Pembayaran, GoPay & Transaksi",
+        "coherence_npmi": 0.1275
+      },
+      {
+        "cluster_id": 1,
+        "cluster_code": "Topik 1",
+        "doc_count": 531,
+        "top_keywords_ctfidf": "fitur (0.0669), nunggu (0.0619), tapi (0.0517), pesan (0.0372), harus (0.0365), apa (0.0361)",
+        "top_words": [
+          "fitur",
+          "nunggu",
+          "tapi",
+          "pesan",
+          "harus",
+          "apa"
+        ],
+        "topic_name": "Topik 1: Responsivitas Lambat, Loading, Server & UI",
+        "coherence_npmi": 0.0843
+      },
+      {
+        "cluster_id": 2,
+        "cluster_code": "Topik 2",
+        "doc_count": 386,
+        "top_keywords_ctfidf": "driver (0.1805), titik (0.0925), maps (0.0767), jemput (0.0628), jauh (0.0568), titik jemput (0.0545)",
+        "top_words": [
+          "driver",
+          "titik",
+          "maps",
+          "jemput",
+          "jauh",
+          "sesuai"
+        ],
+        "topic_name": "Topik 2: Gangguan Peta GPS, Lokasi & Pemesanan Layanan",
+        "coherence_npmi": 0.2798
+      },
+      {
+        "cluster_id": 3,
+        "cluster_code": "Topik 3",
+        "doc_count": 229,
+        "top_keywords_ctfidf": "masuk (0.2729), top (0.1669), gopay (0.0819), saldo (0.0815), tapi (0.0549), top gopay (0.0498)",
+        "top_words": [
+          "masuk",
+          "top",
+          "saldo",
+          "gopay",
+          "tapi",
+          "otp"
+        ],
+        "topic_name": "Topik 3: Kegagalan Login, Verifikasi OTP & Akses Akun",
+        "coherence_npmi": 0.1439
+      },
+      {
+        "cluster_id": 4,
+        "cluster_code": "Topik 4",
+        "doc_count": 914,
+        "top_keywords_ctfidf": "lambat (0.0769), update (0.0756), gagal (0.0710), tiba (0.0672), login (0.0645), bug (0.0631)",
+        "top_words": [
+          "lambat",
+          "update",
+          "gagal",
+          "tiba",
+          "login",
+          "bug"
+        ],
+        "topic_name": "Topik 4: Crash, Force Close & Kegagalan Pasca-Update",
+        "coherence_npmi": 0.0132
+      }
+    ],
+    "lda_topics_preview": [
+      {
+        "topic_id": 0,
+        "top_words": [
+          "gopay",
+          "masuk",
+          "bayar",
+          "top",
+          "pembayaran",
+          "pinjam"
+        ],
+        "coherence_npmi": 0.1019
+      },
+      {
+        "topic_id": 1,
+        "top_words": [
+          "driver",
+          "titik",
+          "maps",
+          "jauh",
+          "tapi",
+          "jemput"
+        ],
+        "coherence_npmi": 0.209
+      },
+      {
+        "topic_id": 2,
+        "top_words": [
+          "lambat",
+          "update",
+          "buka",
+          "gagal",
+          "bug",
+          "mulu"
+        ],
+        "coherence_npmi": 0.1386
+      },
+      {
+        "topic_id": 3,
+        "top_words": [
+          "gopay",
+          "akun",
+          "saldo",
+          "login",
+          "tiba",
+          "hilang"
+        ],
+        "coherence_npmi": 0.1292
+      },
+      {
+        "topic_id": 4,
+        "top_words": [
+          "nunggu",
+          "chat",
+          "fitur",
+          "sistem",
+          "pesan",
+          "tapi"
+        ],
+        "coherence_npmi": 0.0956
+      }
+    ],
+    "authentic_gojek_versions_count": 241,
+    "eligible_versions_min30_count": 48,
+    "unknown_version_audit": {
+      "unknown_total_reviews": 5685,
+      "unknown_it_bugs": 675,
+      "unknown_it_bug_rate_pct": 11.87
+    },
+    "top_versions_by_count": [
+      {
+        "appVersion": "5.52.1",
+        "total_reviews": 1442,
+        "it_bug_count": 136,
+        "avg_rating": 2.6941747572815533,
+        "avg_churn_score": 19.491920943134534,
+        "it_bug_rate_pct": 9.43,
+        "z_score_count": 6.66,
+        "z_score_rate": -0.29
+      },
+      {
+        "appVersion": "5.61.1",
+        "total_reviews": 913,
+        "it_bug_count": 105,
+        "avg_rating": 3.3953997809419496,
+        "avg_churn_score": 14.681610076670317,
+        "it_bug_rate_pct": 11.5,
+        "z_score_count": 5.05,
+        "z_score_rate": 0.32
+      },
+      {
+        "appVersion": "5.44.1",
+        "total_reviews": 1324,
+        "it_bug_count": 102,
+        "avg_rating": 3.1722054380664653,
+        "avg_churn_score": 17.403987915407857,
+        "it_bug_rate_pct": 7.7,
+        "z_score_count": 4.9,
+        "z_score_rate": -0.79
+      },
+      {
+        "appVersion": "5.45.1",
+        "total_reviews": 699,
+        "it_bug_count": 95,
+        "avg_rating": 2.967095851216023,
+        "avg_churn_score": 17.209513590844065,
+        "it_bug_rate_pct": 13.59,
+        "z_score_count": 4.53,
+        "z_score_rate": 0.93
+      },
+      {
+        "appVersion": "5.51.1",
+        "total_reviews": 734,
+        "it_bug_count": 72,
+        "avg_rating": 2.835149863760218,
+        "avg_churn_score": 19.615899182561307,
+        "it_bug_rate_pct": 9.81,
+        "z_score_count": 3.34,
+        "z_score_rate": -0.17
+      },
+      {
+        "appVersion": "5.54.1",
+        "total_reviews": 872,
+        "it_bug_count": 67,
+        "avg_rating": 3.0458715596330275,
+        "avg_churn_score": 17.477924311926607,
+        "it_bug_rate_pct": 7.68,
+        "z_score_count": 3.08,
+        "z_score_rate": -0.8
+      },
+      {
+        "appVersion": "5.70.1",
+        "total_reviews": 332,
+        "it_bug_count": 65,
+        "avg_rating": 2.8855421686746987,
+        "avg_churn_score": 19.437289156626505,
+        "it_bug_rate_pct": 19.58,
+        "z_score_count": 2.98,
+        "z_score_rate": 2.68
+      },
+      {
+        "appVersion": "5.53.2",
+        "total_reviews": 642,
+        "it_bug_count": 57,
+        "avg_rating": 2.6791277258566977,
+        "avg_churn_score": 20.361355140186916,
+        "it_bug_rate_pct": 8.88,
+        "z_score_count": 2.56,
+        "z_score_rate": -0.45
+      },
+      {
+        "appVersion": "5.69.1",
+        "total_reviews": 302,
+        "it_bug_count": 55,
+        "avg_rating": 2.847682119205298,
+        "avg_churn_score": 17.356688741721854,
+        "it_bug_rate_pct": 18.21,
+        "z_score_count": 2.46,
+        "z_score_rate": 2.28
+      },
+      {
+        "appVersion": "5.68.1",
+        "total_reviews": 308,
+        "it_bug_count": 54,
+        "avg_rating": 3.038961038961039,
+        "avg_churn_score": 20.37535714285714,
+        "it_bug_rate_pct": 17.53,
+        "z_score_count": 2.41,
+        "z_score_rate": 2.08
+      }
+    ],
+    "top_versions_by_rate_min30": [
+      {
+        "appVersion": "5.70.1",
+        "total_reviews": 332,
+        "it_bug_count": 65,
+        "avg_rating": 2.8855421686746987,
+        "avg_churn_score": 19.437289156626505,
+        "it_bug_rate_pct": 19.58,
+        "z_score_count": 2.98,
+        "z_score_rate": 2.68
+      },
+      {
+        "appVersion": "5.69.1",
+        "total_reviews": 302,
+        "it_bug_count": 55,
+        "avg_rating": 2.847682119205298,
+        "avg_churn_score": 17.356688741721854,
+        "it_bug_rate_pct": 18.21,
+        "z_score_count": 2.46,
+        "z_score_rate": 2.28
+      },
+      {
+        "appVersion": "5.68.1",
+        "total_reviews": 308,
+        "it_bug_count": 54,
+        "avg_rating": 3.038961038961039,
+        "avg_churn_score": 20.37535714285714,
+        "it_bug_rate_pct": 17.53,
+        "z_score_count": 2.41,
+        "z_score_rate": 2.08
+      },
+      {
+        "appVersion": "5.67.1",
+        "total_reviews": 100,
+        "it_bug_count": 17,
+        "avg_rating": 3.38,
+        "avg_churn_score": 14.5942,
+        "it_bug_rate_pct": 17.0,
+        "z_score_count": 0.48,
+        "z_score_rate": 1.93
+      },
+      {
+        "appVersion": "5.37.1",
+        "total_reviews": 34,
+        "it_bug_count": 5,
+        "avg_rating": 2.5294117647058822,
+        "avg_churn_score": 24.678823529411765,
+        "it_bug_rate_pct": 14.71,
+        "z_score_count": -0.14,
+        "z_score_rate": 1.26
+      },
+      {
+        "appVersion": "5.65.1",
+        "total_reviews": 233,
+        "it_bug_count": 34,
+        "avg_rating": 3.1373390557939915,
+        "avg_churn_score": 18.291330472103006,
+        "it_bug_rate_pct": 14.59,
+        "z_score_count": 1.37,
+        "z_score_rate": 1.22
+      },
+      {
+        "appVersion": "5.72.1",
+        "total_reviews": 311,
+        "it_bug_count": 45,
+        "avg_rating": 2.684887459807074,
+        "avg_churn_score": 21.52797427652733,
+        "it_bug_rate_pct": 14.47,
+        "z_score_count": 1.94,
+        "z_score_rate": 1.19
+      },
+      {
+        "appVersion": "5.30.1",
+        "total_reviews": 42,
+        "it_bug_count": 6,
+        "avg_rating": 3.4047619047619047,
+        "avg_churn_score": 15.012619047619047,
+        "it_bug_rate_pct": 14.29,
+        "z_score_count": -0.09,
+        "z_score_rate": 1.14
+      },
+      {
+        "appVersion": "5.36.2",
+        "total_reviews": 42,
+        "it_bug_count": 6,
+        "avg_rating": 2.9047619047619047,
+        "avg_churn_score": 20.093571428571426,
+        "it_bug_rate_pct": 14.29,
+        "z_score_count": -0.09,
+        "z_score_rate": 1.14
+      },
+      {
+        "appVersion": "5.31.2",
+        "total_reviews": 44,
+        "it_bug_count": 6,
+        "avg_rating": 3.0454545454545454,
+        "avg_churn_score": 14.985454545454546,
+        "it_bug_rate_pct": 13.64,
+        "z_score_count": -0.09,
+        "z_score_rate": 0.95
+      }
+    ]
+  },
+  "platform_class_summary": [
+    {
+      "class_id": 0,
+      "issue_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+      "division": "Divisi IT Engineering, Payment & QA System",
+      "gojek_count": 2524,
+      "gojek_avg_rating": 1.33,
+      "gojek_avg_churn": 32.72,
+      "tokopedia_count": 45,
+      "tokopedia_avg_rating": 1.89,
+      "tokopedia_avg_churn": 22.04,
+      "total_count": 2569,
+      "proportion_pct": 4.69
+    },
+    {
+      "class_id": 1,
+      "issue_name": "Kelas 1: Operasional Lapangan (Mitra Driver/Kurir Logistik/Penjual)",
+      "division": "Divisi Field Operations, Mitra Driver & Kurir Logistik",
+      "gojek_count": 8575,
+      "gojek_avg_rating": 1.36,
+      "gojek_avg_churn": 29.41,
+      "tokopedia_count": 7474,
+      "tokopedia_avg_rating": 2.13,
+      "tokopedia_avg_churn": 17.53,
+      "total_count": 16049,
+      "proportion_pct": 29.3
+    },
+    {
+      "class_id": 2,
+      "issue_name": "Kelas 2: Akun, Promo & Kebijakan Layanan",
+      "division": "Divisi Marketing, Promo & Customer Policy",
+      "gojek_count": 1912,
+      "gojek_avg_rating": 1.33,
+      "gojek_avg_churn": 32.79,
+      "tokopedia_count": 408,
+      "tokopedia_avg_rating": 1.98,
+      "tokopedia_avg_churn": 23.73,
+      "total_count": 2320,
+      "proportion_pct": 4.23
+    },
+    {
+      "class_id": 3,
+      "issue_name": "Kelas 3: Apresiasi Positif / Normal",
+      "division": "Customer Retention & Appreciation Archive (Tidak Perlu Tiket Bug)",
+      "gojek_count": 10991,
+      "gojek_avg_rating": 4.9,
+      "gojek_avg_churn": 3.75,
+      "tokopedia_count": 22853,
+      "tokopedia_avg_rating": 4.88,
+      "tokopedia_avg_churn": 1.62,
+      "total_count": 33844,
+      "proportion_pct": 61.78
+    }
+  ],
+  "churn_zone_summary": {
+    "avg_churn_score_pct": 11.27,
+    "explicit_uninstall_count": 1076,
+    "by_zone": [
+      {
+        "zone": "Low Risk (0-34%)",
+        "gojek": 20178,
+        "tokopedia": 29821,
+        "total": 49999,
+        "pct": 91.27
+      },
+      {
+        "zone": "Moderate At-Risk (35-69%)",
+        "gojek": 2577,
+        "tokopedia": 723,
+        "total": 3300,
+        "pct": 6.02
+      },
+      {
+        "zone": "High Churn Risk (70-100%)",
+        "gojek": 1247,
+        "tokopedia": 236,
+        "total": 1483,
+        "pct": 2.71
+      }
+    ],
+    "at_risk_total": 4783,
+    "triggers": {
+      "Pembatalan Order Mitra Driver & Masalah Titik GPS": 1312,
+      "Keterlambatan Ekspedisi Kurir & Paket Nyangkut": 1127,
+      "Ketidakpuasan Layanan Umum": 1121,
+      "Ketidaksesuaian Kualitas Barang / Penjual Tokopedia": 408,
+      "Insiden Saldo GoPay Terpotong / Gagal Bayar": 347,
+      "Kegagalan Login OTP & Akses Akun": 169,
+      "Kenaikan Biaya Layanan / Ongkir & Ketiadaan Promo": 158,
+      "Regresi Bug Force Close / Blank Screen Pasca-Update": 97,
+      "Intensitas Iklan & Notifikasi Spam Mengganggu": 44
+    },
+    "competitors": {
+      "Keluhan Frustrasi Berulang (Implisit)": 3896,
+      "Ancaman Uninstall Eksplisit": 470,
+      "Pindah ke Grab": 279,
+      "Pindah ke Maxim": 61,
+      "Pindah ke Shopee": 60,
+      "Pindah ke TikTok Shop": 17
+    }
+  }
+}

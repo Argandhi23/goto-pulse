@@ -1,0 +1,141 @@
+{
+  "verified_at": "2026-12-09 10:08:28",
+  "migration_seconds": 3.77,
+  "sql_diagnostics": {
+    "platforms": 2,
+    "app_versions": 243,
+    "reviews_processed": 54782,
+    "model_benchmarks": 7,
+    "bertopic_clusters": 5,
+    "live_predictions_log": 4
+  },
+  "sql_file_size_mb": 31.59,
+  "nosql_file_size_kb": 17.82,
+  "nosql_nodes": {
+    "/database_metadata": 7,
+    "/figma_navigation_menus": 5,
+    "/realtime_dashboard_summary": 6,
+    "/realtime_critical_alerts": 15,
+    "/live_prediction_stream": 4
+  },
+  "v4792_authentic_count": 1,
+  "firebase_live_check": {
+    "connected": true,
+    "latency_ms": 301.4,
+    "url": "https://gotopluse-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "remote_metadata": {
+      "db_type": "NoSQL Document & Realtime Database (Cloud Firebase RTDB + Local JSON Mirror)",
+      "last_synced_at": "2026-12-09 10:07:40",
+      "project_id": "goto-pulse-unesa-2026",
+      "raw_corpus_audited_rows": 1755874,
+      "schema_version": "3.0.0",
+      "source_csv": "goto_pulse_processed.csv",
+      "total_records_synced": 54782
+    },
+    "message": "Terhubung ke Cloud Firebase RTDB (301.4 ms)"
+  },
+  "firebase_full_parity": true,
+  "streamlit_modules_passed": true,
+  "module_results": [
+    {
+      "menu_id": "M01",
+      "menu_key": "1. Multi-Aspect Issue Classifier",
+      "passed": true,
+      "render_ms": 1396.2
+    },
+    {
+      "menu_id": "M02",
+      "menu_key": "2. App Version Bug Radar (BERTopic)",
+      "passed": true,
+      "render_ms": 1430.0
+    },
+    {
+      "menu_id": "M03",
+      "menu_key": "3. Customer Churn Risk Radar (0-100%)",
+      "passed": true,
+      "render_ms": 2121.6
+    },
+    {
+      "menu_id": "M04",
+      "menu_key": "4. Live Demo Predictor (Real-Time)",
+      "passed": true,
+      "render_ms": 2049.3
+    },
+    {
+      "menu_id": "M05",
+      "menu_key": "5. Arsitektur Dual Database (SQL & NoSQL) + Figma",
+      "passed": true,
+      "render_ms": 1376.2
+    }
+  ],
+  "live_demo_scenarios": [
+    {
+      "scenario_num": 1,
+      "scenario_name": "Skenario 1: Bug Saldo GoPay Terpotong & Ancaman Pindah ke Grab (Kelas 0 - High Churn)",
+      "stream_id": "RT-PRED-0005",
+      "predicted_class": 0,
+      "issue_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+      "bug_topic": "Topik 0: Kegagalan Pembayaran, GoPay & Transaksi",
+      "S_churn": 96.83,
+      "churn_zone": "High Churn Risk (70-100%)",
+      "sql_nosql_match": true,
+      "firebase_verified": true,
+      "latency_ms": 2747.5
+    },
+    {
+      "scenario_num": 2,
+      "scenario_name": "Skenario 2: Keluhan Kurir Logistik Tokopedia Lambat & Paket Nyangkut (Kelas 1 - High Churn)",
+      "stream_id": "RT-PRED-0006",
+      "predicted_class": 1,
+      "issue_name": "Kelas 1: Operasional Lapangan (Mitra Driver/Kurir Logistik/Penjual)",
+      "bug_topic": "Bukan Insiden Bug Teknis IT (Non-Bug)",
+      "S_churn": 99.98,
+      "churn_zone": "High Churn Risk (70-100%)",
+      "sql_nosql_match": true,
+      "firebase_verified": true,
+      "latency_ms": 2746.9
+    },
+    {
+      "scenario_num": 3,
+      "scenario_name": "Skenario 3: Bug Titik Peta GPS & OTP Login Gagal (Kelas 0 - Bug Teknis IT)",
+      "stream_id": "RT-PRED-0007",
+      "predicted_class": 0,
+      "issue_name": "Kelas 0: Bug Teknis IT & Pembayaran (GoPay/Crash/OTP/GPS)",
+      "bug_topic": "Topik 4: Crash, Force Close & Kegagalan Pasca-Update",
+      "S_churn": 49.36,
+      "churn_zone": "Moderate At-Risk (35-69%)",
+      "sql_nosql_match": true,
+      "firebase_verified": true,
+      "latency_ms": 2823.4
+    },
+    {
+      "scenario_num": 4,
+      "scenario_name": "Skenario 4: Komplain Tarif Ongkir Mahal & Voucher Promo (Kelas 2 - Kebijakan & Promo)",
+      "stream_id": "RT-PRED-0008",
+      "predicted_class": 2,
+      "issue_name": "Kelas 2: Akun, Promo & Kebijakan Layanan",
+      "bug_topic": "Bukan Insiden Bug Teknis IT (Non-Bug)",
+      "S_churn": 13.66,
+      "churn_zone": "Low Risk (0-34%)",
+      "sql_nosql_match": true,
+      "firebase_verified": true,
+      "latency_ms": 2922.0
+    },
+    {
+      "scenario_num": 5,
+      "scenario_name": "Skenario 5: Apresiasi Positif Layanan Cepat & Ramah (Kelas 3 - Low Risk)",
+      "stream_id": "RT-PRED-0009",
+      "predicted_class": 3,
+      "issue_name": "Kelas 3: Apresiasi Positif / Normal",
+      "bug_topic": "Bukan Insiden Bug Teknis IT (Non-Bug)",
+      "S_churn": 0.05,
+      "churn_zone": "Low Risk (0-34%)",
+      "sql_nosql_match": true,
+      "firebase_verified": true,
+      "latency_ms": 3601.3
+    }
+  ],
+  "sql_log_before": 4,
+  "sql_log_after": 9,
+  "batch_live_formula_parity": "20/20"
+}

@@ -16,23 +16,28 @@ Dokumen ini disusun untuk memenuhi ketentuan tugas:
                                      |
                                      v
 +-------------------------------------------------------------------------+
-| 2. DATABASE NOSQL / REALTIME DATABASE (goto_pulse_nosql_realtime.json   |
-|    & Cloud Firebase Realtime Database)                                  |
-|    - Node `/figma_navigation_menus`     --> Menyimpan daftar menu UI    |
+| 2. DATABASE NOSQL / REALTIME DATABASE (Cloud Firebase RTDB:             |
+|    https://gotopluse-default-rtdb.asia-southeast1.firebasedatabase.app  |
+|    + Mirror Lokal: goto_pulse_nosql_realtime.json, 17,82 KB)            |
+|    - Node `/database_metadata`          --> Metadata sinkronisasi v3.0  |
+|    - Node `/figma_navigation_menus`     --> Menyimpan 5 menu UI Figma   |
 |    - Node `/realtime_dashboard_summary` --> Menyimpan Summary & KPI     |
-|    - Node `/realtime_critical_alerts`   --> Menyimpan Peringatan Churn  |
-|    - Node `/live_prediction_stream`     --> Menyimpan Stream Prediksi   |
+|    - Node `/realtime_critical_alerts`   --> Top 15 Peringatan Churn     |
+|    - Node `/live_prediction_stream`     --> Stream Prediksi Real-Time   |
 +------------------------------------+------------------------------------+
                                      |
                                      v
 +-------------------------------------------------------------------------+
-| 3. DATABASE SQL RELASIONAL (SQLite3: goto_pulse_sql.db)                 |
+| 3. DATABASE SQL RELASIONAL (SQLite3: goto_pulse_sql.db, 31,59 MB)       |
 |    - Tabel `platforms` (2 baris)                                        |
-|    - Tabel `app_versions` (227 versi rilis & Z-Score regresi)           |
-|    - Tabel `reviews_processed` (42.197 baris ulasan terolah)            |
-|    - Tabel `model_benchmarks` (3 model komparasi IndoBERT vs SVM/LR)    |
-|    - Tabel `bertopic_clusters` (5 klaster topik bug c-TF-IDF)           |
-|    - Tabel `live_predictions_log` (Audit log prediksi real-time)        |
+|    - Tabel `app_versions` (243 entri: 241 versi Gojek asli + Unknown +  |
+|      N/A, lengkap dengan `Z_count` dan `Z_rate`)                        |
+|    - Tabel `reviews_processed` (54.782 baris ulasan unik hasil audit    |
+|      streaming 1.755.874 baris mentah)                                  |
+|    - Tabel `model_benchmarks` (7 baris hasil uji nyata & McNemar test)  |
+|    - Tabel `bertopic_clusters` (5 klaster topik bug Hybrid IndoBERT +   |
+|      c-TF-IDF dengan skor koherensi C_NPMI)                             |
+|    - Tabel `live_predictions_log` (Audit log ACID prediksi real-time)   |
 +------------------------------------+------------------------------------+
                                      |
                                      v
@@ -99,8 +104,8 @@ Berikut adalah 5 Frame utama pada rancangan Figma beserta struktur JSON yang dis
 |                        | TABEL BAWAH (Data Detail / Live Stream Prediksi Real-Time)    |
 | ---------------------- | - Modul 1-3: Tabel Filter Interaktif dari SQL Database        |
 | Status Dual DB:        | - Modul 4: Live Stream Riwayat Prediksi dari NoSQL            |
-| 🟢 SQL: 42.197 Baris   |   `/live_prediction_stream`                                   |
-| 🟢 NoSQL: Realtime DB  |                                                               |
+| 🟢 SQL: 54.782 Baris   |   `/live_prediction_stream` (Cloud Firebase RTDB)             |
+| 🟢 NoSQL: Firebase RTDB|                                                               |
 +------------------------+---------------------------------------------------------------+
 ```
 
